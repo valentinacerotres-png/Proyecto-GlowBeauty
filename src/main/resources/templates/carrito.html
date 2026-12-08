@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi carrito | GLOW BEAUTY</title>
-    <link rel="stylesheet" href="/css/carrito.css">
+    <link rel="stylesheet" href="../css/static/carrito.css">
 </head>
 
 <body>
@@ -28,6 +28,18 @@
 </section>
 
 <main class="contenedor">
+
+
+<p th:if="${mensajeCompra}"
+   th:text="${mensajeCompra}"
+   class="mensaje-exito"></p>
+
+<p th:if="${errorCompra}"
+   th:text="${errorCompra}"
+   class="mensaje-error"></p>
+
+
+
 
     <div th:if="${not #lists.isEmpty(items)}">
 
@@ -78,6 +90,14 @@
             <a href="/productos" class="boton-seguir">
                 Seguir comprando
             </a>
+
+            <form action="/carrito/comprar"
+            method="post">
+        
+            <button type="submit" class="boton-comprar">
+                Finalizar compra
+            </button>
+        </form>
         </div>
 
     </div>

@@ -1,10 +1,97 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del producto | GLOW BEAUTY</title>
+
+    <link rel="stylesheet" href="../css/static/detalle-producto.css">
 </head>
+
 <body>
+
+<header class="encabezado">
+    <div class="logo">GLOW <span>BEAUTY</span></div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos">Productos</a>
+        <a href="/carrito">Mi carrito</a>
+        <a href="/login">Iniciar sesión</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+
+    <a href="/productos" class="volver">← Volver a productos</a>
+
+    <section class="detalle">
+
+        <div class="imagen-producto">
+
+            <img th:if="${producto.urlImagen != null and !#strings.isEmpty(producto.urlImagen)}"
+                 th:src="${producto.urlImagen}"
+                 th:alt="${producto.nombre}">
+
+            <div class="sin-imagen"
+                 th:if="${producto.urlImagen == null or #strings.isEmpty(producto.urlImagen)}">
+                GLOW BEAUTY
+            </div>
+
+        </div>
+
+        <div class="informacion">
+
+            <p class="categoria" th:text="${producto.categoria}">
+                Categoría
+            </p>
+
+            <h1 th:text="${producto.nombre}">
+                Nombre del producto
+            </h1>
+
+            <p class="descripcion">
+                Descubre este producto de nuestra colección GLOW BEAUTY,
+                diseñado para complementar tu rutina de belleza.
+            </p>
+
+            <p class="precio">
+                $<span th:text="${producto.precio}">0</span>
+            </p>
+
+            <p class="stock">
+                Unidades disponibles:
+                <strong th:text="${producto.stock}">0</strong>
+            </p>
+
+            <form th:action="@{/carrito/agregar/{id}(id=${producto.id})}"
+                  method="post">
+
+                <button type="submit" class="boton-carrito"
+                        th:disabled="${producto.stock == null or producto.stock <= 0}">
+                    Agregar al carrito
+                </button>
+
+            </form>
+
+            <p class="agotado"
+               th:if="${producto.stock == null or producto.stock <= 0}">
+                Producto agotado.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 GLOW BEAUTY</p>
+    <p>Tu belleza, tu esencia.</p>
+</footer>
 
 </body>
 </html>

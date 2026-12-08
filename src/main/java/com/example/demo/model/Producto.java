@@ -1,3 +1,4 @@
+
 package com.example.demo.model;
 
 import jakarta.persistence.Column;
@@ -24,6 +25,8 @@ public class Producto {
     private String categoria;
 
     private String urlImagen;
+
+    private Integer stock;
 
     public Producto() {
     }
@@ -56,6 +59,10 @@ public class Producto {
         return urlImagen;
     }
 
+    public Integer getStock() {
+        return stock;
+    }
+
     public void setId(Integer id) {
         this.id = id;
     }
@@ -74,5 +81,9 @@ public class Producto {
 
     public void setUrlImagen(String urlImagen) {
         this.urlImagen = urlImagen;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 }

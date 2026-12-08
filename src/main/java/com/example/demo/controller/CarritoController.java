@@ -9,6 +9,8 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -97,5 +99,61 @@ public class CarritoController {
 
         return "redirect:/carrito";
     }
+
+
+    @PostMapping("/carrito/comprar")
+    @Transactional
+    public String finalizarCompra(
+            HttpSession session,
+            RedirectAttributes redirectAttributes) {
+
+        Map<Integer, Integer> carrito =
+                (Map<Integer, Integer>) session.getAttribute("carrito");
+
+        if (carrito == null || carrito.isEmpty()) {
+            redirectAttributes.addFlashAttribute(
+                    "errorCompra", "Tu carrito está vacío.");
+            return "redirect:/carrito";
+        }
+
+        // Primero verificamos que haya suficiente inventario.
+        for (Map.Entry<Integer, Integer> entrada : carrito.entrySet()) {
+
+            Producto producto = productoRepository
+                    .findById(entrada.getKey()).orElse(null);
+
+            if (producto == null ||
+                    producto.getStock() == null ||
+                    producto.getStock() < entrada.getValue()) {
+
+                redirectAttributes.addFlashAttribute(
+                        "errorCompra",
+                        "No hay suficiente inventario para completar tu compra.");
+
+                return "redirect:/carrito";
+            }
+        }
+
+        // Si todos los productos tienen stock, descontamos las unidades.
+        for (Map.Entry<Integer, Integer> entrada : carrito.entrySet()) {
+
+            Producto producto = productoRepository
+                    .findById(entrada.getKey()).orElseThrow();
+
+            producto.setStock(
+                    producto.getStock() - entrada.getValue());
+
+            productoRepository.save(producto);
+        }
+
+        session.removeAttribute("carrito");
+
+        redirectAttributes.addFlashAttribute(
+                "mensajeCompra",
+                "¡Compra realizada exitosamente! Gracias por elegir GLOW BEAUTY.");
+
+        return "redirect:/carrito";
+    }
+
 }
 

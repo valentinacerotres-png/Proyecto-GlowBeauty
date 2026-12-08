@@ -187,3 +187,36 @@ footer {
         text-align: center;
     }
 }
+
+
+.boton-comprar {
+    display: inline-block;
+    background-color: #94616d;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.boton-comprar:hover {
+    background-color: #79505a;
+}
+
+.mensaje-exito {
+    background-color: #e5f3e6;
+    color: #326b3b;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.mensaje-error {
+    background-color: #f8e5e5;
+    color: #9b3d3d;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+

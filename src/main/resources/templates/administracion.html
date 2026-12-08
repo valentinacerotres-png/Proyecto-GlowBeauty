@@ -1,10 +1,116 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración | GLOW BEAUTY</title>
+    <link rel="stylesheet" href="../css/static/admin.css">
 </head>
+
 <body>
+
+<header class="encabezado">
+    <div class="logo">GLOW <span>BEAUTY</span></div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos">Productos</a>
+        <a href="/carrito">Mi carrito</a>
+        <a href="/login">Cerrar sesión</a>
+    </nav>
+</header>
+
+<section class="presentacion">
+    <p>PANEL DE CONTROL</p>
+    <h1>Administración</h1>
+    <span>Gestiona los productos de tu tienda GLOW BEAUTY.</span>
+</section>
+
+<main class="contenedor">
+
+    <section class="estadisticas">
+        <div class="tarjeta-estadistica">
+            <h3>Productos registrados</h3>
+            <p th:text="${totalProductos}">0</p>
+        </div>
+
+        <div class="tarjeta-estadistica">
+            <h3>Inventario disponible</h3>
+            <p th:text="${totalStock}">0</p>
+        </div>
+    </section>
+
+    <section class="formulario">
+        <h2>Registrar producto</h2>
+
+        <form action="/administracion/productos/guardar" method="post">
+
+            <label>Nombre del producto</label>
+            <input type="text" name="nombre" placeholder="Ej. Labial Matte" required>
+
+            <label>Precio</label>
+            <input type="number" name="precio" step="0.01" min="0.01" placeholder="Ej. 25000" required>
+
+            <label>Categoría</label>
+            <input type="text" name="categoria" placeholder="Ej. Labios" required>
+
+            <label>URL de la imagen</label>
+            <input type="text" name="urlImagen" placeholder="Enlace de la imagen">
+
+            <label>Unidades disponibles</label>
+            <input type="number" name="stock" min="0" placeholder="Ej. 10" required>
+
+            <button type="submit">Guardar producto</button>
+
+        </form>
+    </section>
+
+    <section class="tabla-productos">
+        <h2>Productos registrados</h2>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="producto : ${productos}">
+                        <td th:text="${producto.id}"></td>
+                        <td th:text="${producto.nombre}"></td>
+                        <td th:text="${producto.categoria}"></td>
+                        <td th:text="${producto.precio}"></td>
+                        <td th:text="${producto.stock}"></td>
+                        <td>
+                            <a th:href="@{/administracion/productos/editar/{id}(id=${producto.id})}"
+                               class="editar">Editar</a>
+
+                            <form th:action="@{/administracion/productos/eliminar/{id}(id=${producto.id})}"
+                                  method="post">
+                                <button type="submit" class="eliminar">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 GLOW BEAUTY</p>
+    <p>Tu belleza, tu esencia.</p>
+</footer>
 
 </body>
 </html>

@@ -8,7 +8,7 @@
 
     <title>Productos | GLOW BEAUTY</title>
 
-    <link rel="stylesheet" href="/css/productos.css">
+    <link rel="stylesheet" href="../css/productos.css">
 </head>
 
 <body>
@@ -37,8 +37,6 @@
 
     <h2>Productos disponibles</h2>
 
-    <!-- BUSCADOR DE PRODUCTOS -->
-
     <form action="/productos" method="get" class="buscador-productos">
 
         <input
@@ -59,7 +57,6 @@
 
     </form>
 
-    <!-- LISTADO DE PRODUCTOS -->
 
     <div class="productos" th:if="${not #lists.isEmpty(productos)}">
 
@@ -91,8 +88,6 @@
                     $<span th:text="${producto.precio}">0</span>
                 </p>
 
-                <!-- AGREGAR AL CARRITO -->
-
                 <form
                     th:action="@{/carrito/agregar/{id}(id=${producto.id})}"
                     method="post">
@@ -109,7 +104,6 @@
 
     </div>
 
-    <!-- MENSAJE CUANDO NO HAY PRODUCTOS -->
 
     <div class="mensaje-vacio" th:if="${#lists.isEmpty(productos)}">
 
