@@ -1,0 +1,169 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf8;
+    color: #493a38;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: white;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    color: #493a38;
+}
+
+.logo span {
+    color: #c88e9c;
+}
+
+.volver {
+    text-decoration: none;
+    color: #806f6b;
+    font-size: 14px;
+}
+
+.contenedor {
+    display: flex;
+    min-height: 650px;
+    padding: 50px 8%;
+    gap: 50px;
+    align-items: center;
+}
+
+.formulario {
+    flex: 1;
+    max-width: 480px;
+    margin: auto;
+}
+
+.subtitulo {
+    color: #b77e8b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.descripcion {
+    color: #806f6b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    padding: 14px;
+    border: 1px solid #e5d5d1;
+    background-color: white;
+    outline: none;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: #c88e9c;
+}
+
+button {
+    padding: 16px;
+    border: none;
+    background-color: #b77e8b;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #94616d;
+}
+
+.registro {
+    text-align: center;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.registro a {
+    color: #b77e8b;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.imagen {
+    flex: 1;
+    min-height: 480px;
+    background: linear-gradient(rgba(73, 58, 56, 0.2), rgba(73, 58, 56, 0.2)),
+                url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: end;
+    padding: 40px;
+    color: white;
+}
+
+.imagen h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.imagen p {
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 22px;
+    background-color: #493a38;
+    color: white;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column;
+    }
+
+    .imagen {
+        width: 100%;
+        min-height: 300px;
+    }
+
+    h1 {
+        font-size: 35px;
+    }
+}
