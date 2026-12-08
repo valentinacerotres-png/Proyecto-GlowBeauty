@@ -1,10 +1,241 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
+/* CONFIGURACIÓN GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-</body>
-</html>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fffaf8;
+    color: #4a3838;
+}
+
+/* ENCABEZADO */
+header {
+    width: 100%;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #b77b83;
+}
+
+.logo span {
+    color: #d9a6a8;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #594747;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #c47f8a;
+}
+
+/* BOTÓN CERRAR SESIÓN */
+nav form button {
+    border: none;
+    background-color: #c58c94;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s;
+}
+
+nav form button:hover {
+    background-color: #a96f79;
+}
+
+/* PORTADA PRINCIPAL */
+.portada {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 8%;
+    gap: 50px;
+    background: linear-gradient(
+        120deg,
+        #f8e8e5,
+        #fffaf8,
+        #f1dfd7
+    );
+}
+
+.portada-texto {
+    flex: 1;
+    max-width: 520px;
+}
+
+.subtitulo {
+    color: #bd8289;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.portada-texto h1 {
+    font-size: 55px;
+    line-height: 1.15;
+    color: #654b4b;
+    margin-bottom: 22px;
+}
+
+.portada-texto > p:not(.subtitulo) {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #806c6c;
+    margin-bottom: 30px;
+}
+
+/* BOTÓN EXPLORAR */
+.boton {
+    display: inline-block;
+    background-color: #c58c94;
+    color: white;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.boton:hover {
+    background-color: #a96f79;
+    transform: translateY(-3px);
+}
+
+/* IMAGEN */
+.portada-imagen {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.portada-imagen img {
+    width: 100%;
+    max-width: 490px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 12px 30px rgba(100, 70, 70, 0.15);
+}
+
+/* BIENVENIDA */
+.bienvenida {
+    text-align: center;
+    padding: 75px 20px;
+    background-color: #ffffff;
+}
+
+.bienvenida h2 {
+    font-size: 32px;
+    color: #a96f79;
+    margin-bottom: 18px;
+}
+
+.bienvenida p {
+    font-size: 16px;
+    color: #806c6c;
+    line-height: 1.7;
+}
+
+/* PIE DE PÁGINA */
+footer {
+    background-color: #6b5052;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+}
+
+/* DISEÑO RESPONSIVE */
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .portada-texto {
+        max-width: 100%;
+    }
+
+    .portada-texto h1 {
+        font-size: 43px;
+    }
+
+    .portada-imagen img {
+        max-width: 550px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    header {
+        padding: 20px 15px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .portada {
+        padding: 45px 20px;
+    }
+
+    .portada-texto h1 {
+        font-size: 36px;
+    }
+
+    .portada-imagen img {
+        height: 260px;
+    }
+
+    .bienvenida h2 {
+        font-size: 26px;
+    }
+}

@@ -1,10 +1,233 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
 
-</body>
-</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #faf6f4;
+    color: #493b3b;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c88e9c;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #604d4d;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c88e9c;
+}
+
+.presentacion {
+    text-align: center;
+    padding: 65px 20px;
+    background-color: #f0e2df;
+}
+
+.presentacion p {
+    color: #b77e8b;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.presentacion h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.presentacion span {
+    color: #806f6f;
+}
+
+.contenedor {
+    width: 88%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.estadisticas {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.tarjeta-estadistica {
+    flex: 1;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.tarjeta-estadistica h3 {
+    color: #806f6f;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.tarjeta-estadistica p {
+    color: #c88e9c;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.formulario,
+.tabla-productos {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.formulario h2,
+.tabla-productos h2 {
+    margin-bottom: 25px;
+    color: #493b3b;
+}
+
+.formulario form {
+    display: grid;
+    gap: 12px;
+}
+
+.formulario label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.formulario input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e6d5d5;
+    border-radius: 7px;
+    outline: none;
+}
+
+.formulario input:focus {
+    border-color: #c88e9c;
+}
+
+.formulario button {
+    padding: 14px;
+    margin-top: 10px;
+    background-color: #c88e9c;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.formulario button:hover {
+    background-color: #b77e8b;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background-color: #f0e2df;
+    color: #604d4d;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 1px solid #eee4e2;
+}
+
+.editar,
+.eliminar {
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+}
+
+.editar {
+    background-color: #f0e2df;
+    color: #94616d;
+}
+
+.eliminar {
+    background-color: #f8e4e4;
+    color: #a33b3b;
+}
+
+footer {
+    background-color: #eadbd8;
+    text-align: center;
+    padding: 25px;
+    color: #715b5b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .encabezado {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .estadisticas {
+        flex-direction: column;
+    }
+
+    .contenedor {
+        width: 94%;
+    }
+
+    .formulario,
+    .tabla-productos {
+        padding: 20px;
+    }
+
+    .presentacion h1 {
+        font-size: 30px;
+    }
+}

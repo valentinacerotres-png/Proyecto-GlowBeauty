@@ -1,4 +1,3 @@
-
 package com.example.demo.controller;
 
 import com.example.demo.model.Usuario;
@@ -36,6 +35,7 @@ public class RegistroController {
             usuario.setNombre(nombre);
             usuario.setCorreo(correo);
             usuario.setContrasena(contrasena);
+            usuario.setRol(Usuario.Rol.CLIENTE);
 
             usuarioService.registrar(usuario);
 
