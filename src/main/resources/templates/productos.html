@@ -1,71 +1,130 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Productos | GLOW BEAUTY</title>
     <link rel="stylesheet" th:href="@{/css/productos.css}">
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">GLOW <span>BEAUTY</span></div>
+<header>
+    <div class="logo">GLOW <span>BEAUTY</span></div>
 
-        <nav>
-            <a href="/">Inicio</a>
-            <a href="/productos">Productos</a>
-            <a href="/login">Iniciar sesión</a>
-            <a href="/registro">Registrarse</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos">Productos</a>
+        <a href="/carrito">Mi carrito</a>
+        <a href="/login">Iniciar sesión</a>
+        <a href="/registro">Registrarse</a>
+    </nav>
+</header>
 
-    <section class="encabezado">
-        <p>DESCUBRE TU FAVORITO</p>
-        <h1>Nuestra colección</h1>
-        <span>Encuentra los productos ideales para resaltar tu belleza.</span>
-    </section>
+<section class="encabezado">
+    <p>DESCUBRE TU FAVORITO</p>
 
-    <main class="contenedor">
+    <h1>Nuestra colección</h1>
 
-        <h2>Productos disponibles</h2>
+    <span>Encuentra los productos ideales para resaltar tu belleza.</span>
+</section>
 
-        <div class="productos" th:if="${not #lists.isEmpty(productos)}">
+<main class="contenedor">
 
-            <article class="tarjeta" th:each="producto : ${productos}">
+    <h2>Productos disponibles</h2>
 
-                <img th:if="${producto.urlImagen != null and !#strings.isEmpty(producto.urlImagen)}"
-                     th:src="${producto.urlImagen}"
-                     th:alt="${producto.nombre}">
+    <!-- BUSCADOR DE PRODUCTOS -->
 
-                <div class="sin-imagen"
-                     th:if="${producto.urlImagen == null or #strings.isEmpty(producto.urlImagen)}">
-                    GLOW BEAUTY
-                </div>
+    <form action="/productos" method="get" class="buscador-productos">
 
-                <div class="informacion">
-                    <p class="categoria" th:text="${producto.categoria}">Categoría</p>
+        <input
+            type="text"
+            name="nombre"
+            placeholder="Buscar por nombre..."
+            th:value="${nombreBuscado}">
 
-                    <h3 th:text="${producto.nombre}">Nombre del producto</h3>
+        <input
+            type="text"
+            name="categoria"
+            placeholder="Buscar por categoría..."
+            th:value="${categoriaSeleccionada}">
 
-                    <p class="precio">
-                        $<span th:text="${producto.precio}">0</span>
-                    </p>
-                </div>
+        <button type="submit">Buscar</button>
 
-            </article>
+        <a href="/productos">Ver todos</a>
 
-        </div>
+    </form>
 
-        <div class="mensaje-vacio" th:if="${#lists.isEmpty(productos)}">
-            <h3>¡Próximamente!</h3>
-            <p>Estamos preparando nuestros productos para ti.</p>
-        </div>
+    <!-- LISTADO DE PRODUCTOS -->
 
-    </main>
+    <div class="productos" th:if="${not #lists.isEmpty(productos)}">
 
-    <footer>
-        <p>© 2026 GLOW BEAUTY </p>
-    </footer>
+        <article class="tarjeta" th:each="producto : ${productos}">
+
+            <img
+                th:if="${producto.urlImagen != null and !#strings.isEmpty(producto.urlImagen)}"
+                th:src="${producto.urlImagen}"
+                th:alt="${producto.nombre}">
+
+            <div
+                class="sin-imagen"
+                th:if="${producto.urlImagen == null or #strings.isEmpty(producto.urlImagen)}">
+                GLOW BEAUTY
+            </div>
+
+            <div class="informacion">
+
+                <p class="categoria"
+                   th:text="${producto.categoria}">
+                    Categoría
+                </p>
+
+                <h3 th:text="${producto.nombre}">
+                    Nombre del producto
+                </h3>
+
+                <p class="precio">
+                    $<span th:text="${producto.precio}">0</span>
+                </p>
+
+                <!-- AGREGAR AL CARRITO -->
+
+                <form
+                    th:action="@{/carrito/agregar/{id}(id=${producto.id})}"
+                    method="post">
+
+                    <button type="submit" class="boton-carrito">
+                        Agregar al carrito
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- MENSAJE CUANDO NO HAY PRODUCTOS -->
+
+    <div class="mensaje-vacio" th:if="${#lists.isEmpty(productos)}">
+
+        <h3>¡Próximamente!</h3>
+
+        <p>No encontramos productos con esa búsqueda.</p>
+
+        <a href="/productos">Ver todos los productos</a>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 GLOW BEAUTY</p>
+</footer>
 
 </body>
 </html>

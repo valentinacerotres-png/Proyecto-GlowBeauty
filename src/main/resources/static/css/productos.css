@@ -174,3 +174,20 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+.boton-carrito {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #c88e9c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton-carrito:hover {
+    background-color: #b77e8b;
+}

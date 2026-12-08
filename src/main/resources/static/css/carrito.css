@@ -1,10 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
 
-</body>
-</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf8;
+    color: #493a38;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: white;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c88e9c;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493a38;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c88e9c;
+}
+
+.encabezado {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: #f3e5e1;
+}
+
+.encabezado p {
+    color: #b77e8b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.encabezado h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.encabezado span {
+    font-size: 14px;
+    color: #806f6b;
+}
+
+.contenedor {
+    padding: 50px 8%;
+    min-height: 400px;
+}
+
+.producto-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.datos-producto h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.datos-producto p {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.subtotal {
+    color: #94616d;
+    font-weight: bold;
+}
+
+.boton-eliminar {
+    background-color: #c88e9c;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boton-eliminar:hover {
+    background-color: #b77e8b;
+}
+
+.resumen {
+    text-align: right;
+    margin-top: 35px;
+}
+
+.resumen h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.total {
+    font-size: 25px;
+    font-weight: bold;
+    color: #94616d;
+    margin-bottom: 20px;
+}
+
+.boton-seguir {
+    display: inline-block;
+    background-color: #c88e9c;
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 6px;
+}
+
+.boton-seguir:hover {
+    background-color: #b77e8b;
+}
+
+.carrito-vacio {
+    text-align: center;
+    background-color: white;
+    padding: 55px 20px;
+}
+
+.carrito-vacio h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 15px;
+}
+
+.carrito-vacio p {
+    margin-bottom: 25px;
+}
+
+footer {
+    background-color: #493a38;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .producto-carrito {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .resumen {
+        text-align: center;
+    }
+}
