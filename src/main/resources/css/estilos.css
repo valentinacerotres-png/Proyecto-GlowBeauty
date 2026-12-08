@@ -1,0 +1,156 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaf8;
+    color: #493a38;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background-color: #ffffff;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #c88e9c;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493a38;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c88e9c;
+}
+
+.portada {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 8%;
+    background-color: #f3e5e1;
+    gap: 40px;
+}
+
+.portada-texto {
+    flex: 1;
+}
+
+.subtitulo {
+    color: #b77e8b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 65px;
+    line-height: 1.15;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.portada-texto > p:not(.subtitulo) {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.boton {
+    display: inline-block;
+    background-color: #b77e8b;
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.boton:hover {
+    background-color: #94616d;
+}
+
+.portada-imagen {
+    flex: 1;
+}
+
+.portada-imagen img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.bienvenida {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.bienvenida h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.bienvenida p {
+    font-size: 14px;
+    color: #806f6b;
+}
+
+footer {
+    background-color: #493a38;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 12px;
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portada {
+        flex-direction: column;
+        padding: 45px 7%;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .portada-imagen img {
+        height: 300px;
+    }
+}

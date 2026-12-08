@@ -1,10 +1,100 @@
+<
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi carrito | GLOW BEAUTY</title>
+    <link rel="stylesheet" href="/css/carrito.css">
 </head>
+
 <body>
+
+<header>
+    <div class="logo">GLOW <span>BEAUTY</span></div>
+
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/productos">Productos</a>
+        <a href="/carrito">Mi carrito</a>
+        <a href="/login">Iniciar sesión</a>
+    </nav>
+</header>
+
+<section class="encabezado">
+    <p>GLOW BEAUTY</p>
+    <h1>Mi carrito</h1>
+    <span>Revisa tus productos favoritos antes de comprar.</span>
+</section>
+
+<main class="contenedor">
+
+    <div th:if="${not #lists.isEmpty(items)}">
+
+        <div class="producto-carrito" th:each="item : ${items}">
+
+            <div class="datos-producto">
+                <h3 th:text="${item.producto.nombre}">Nombre del producto</h3>
+
+                <p>
+                    Categoría:
+                    <span th:text="${item.producto.categoria}"></span>
+                </p>
+
+                <p>
+                    Precio:
+                    $<span th:text="${item.producto.precio}"></span>
+                </p>
+
+                <p>
+                    Cantidad:
+                    <span th:text="${item.cantidad}"></span>
+                </p>
+
+                <p class="subtotal">
+                    Subtotal:
+                    $<span th:text="${item.subtotal}"></span>
+                </p>
+            </div>
+
+            <form th:action="@{/carrito/eliminar/{id}(id=${item.producto.id})}"
+                  method="post">
+
+                <button type="submit" class="boton-eliminar">
+                    Eliminar
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="resumen">
+            <h2>Total de la compra</h2>
+
+            <p class="total">
+                $<span th:text="${total}">0</span>
+            </p>
+
+            <a href="/productos" class="boton-seguir">
+                Seguir comprando
+            </a>
+        </div>
+
+    </div>
+
+    <div class="carrito-vacio" th:if="${#lists.isEmpty(items)}">
+        <h2>Tu carrito está vacío</h2>
+        <p>¡Anímate a descubrir nuestros productos!</p>
+        <a href="/productos" class="boton-seguir">
+            Ver productos
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 GLOW BEAUTY</p>
+</footer>
 
 </body>
 </html>
