@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | GLOW BEAUTY</title>
+
+    <link rel="stylesheet" th:href="@{/css/producto.css}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">GLOW <span>BEAUTY</span></div>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/productos">Productos</a>
+            <a href="/login">Iniciar sesión</a>
+            <a href="/registro">Registrarse</a>
+        </nav>
+    </header>
+
+    <section class="encabezado">
+        <p>DESCUBRE TU FAVORITO</p>
+        <h1>Nuestra colección</h1>
+        <span>Encuentra los productos ideales para resaltar tu belleza.</span>
+    </section>
+
+    <main class="contenedor">
+
+        <h2>Productos disponibles</h2>
+
+        <div class="productos" th:if="${not #lists.isEmpty(productos)}">
+
+            <article class="tarjeta" th:each="producto : ${productos}">
+
+                <img th:if="${producto.urlImagen != null and !#strings.isEmpty(producto.urlImagen)}"
+                     th:src="${producto.urlImagen}"
+                     th:alt="${producto.nombre}">
+
+                <div class="sin-imagen"
+                     th:if="${producto.urlImagen == null or #strings.isEmpty(producto.urlImagen)}">
+                    GLOW BEAUTY
+                </div>
+
+                <div class="informacion">
+                    <p class="categoria" th:text="${producto.categoria}">Categoría</p>
+
+                    <h3 th:text="${producto.nombre}">Nombre del producto</h3>
+
+                    <p class="precio">
+                        $<span th:text="${producto.precio}">0</span>
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div class="mensaje-vacio" th:if="${#lists.isEmpty(productos)}">
+            <h3>¡Próximamente!</h3>
+            <p>Estamos preparando nuestros productos para ti.</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 GLOW BEAUTY </p>
+    </footer>
+
+</body>
+</html>

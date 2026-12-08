@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLOW BEAUTY | Maquillaje</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">GLOW <span>BEAUTY</span></div>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/productos">Productos</a>
+            <a href="/login">Iniciar sesión</a>
+            <a href="/registro">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="portada">
+            <div class="portada-texto">
+                <p class="subtitulo">DESCUBRE TU BELLEZA</p>
+
+                <h1>Tu belleza,<br>
+                    tu esencia,<br>
+                    tu brillo.</h1>
+
+                <p>
+                    Encuentra tus productos favoritos
+                    y resalta lo mejor de ti.
+                </p>
+
+                <a href="/productos" class="boton">
+                    EXPLORAR PRODUCTOS
+                </a>
+            </div>
+
+            <div class="portada-imagen">
+                <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9"
+                     alt="Productos de maquillaje">
+            </div>
+        </section>
+
+        <section class="bienvenida">
+            <h2>Bienvenida a Glow Beauty</h2>
+            <p>
+                Un espacio creado para descubrir, experimentar
+                y expresar tu belleza.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 GLOW BEAUTY </p>
+    </footer>
+
+</body>
+</html>

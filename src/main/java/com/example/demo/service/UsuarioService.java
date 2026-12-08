@@ -24,18 +24,18 @@ public class UsuarioService {
         return usuarioRepo.save(usuario);
     }
     public Optional<Usuario> iniciarSesion(String correo, String contrasena) {
-        Usuario usuario = usuarioRepo.findByCorreo(correo);
 
-        if (usuario == null) {
+        Optional<Usuario> usuarioEncontrado = usuarioRepo.findByCorreo(correo);
+
+        if (usuarioEncontrado.isEmpty()) {
             return Optional.empty();
         }
+
+        Usuario usuario = usuarioEncontrado.get();
 
         String passUsuario = usuario.getContrasena();
-        if (passUsuario == null) {
-            return Optional.empty();
-        }
 
-        if (passUsuario.equals(contrasena)) {
+        if (passUsuario != null && passUsuario.equals(contrasena)) {
             return Optional.of(usuario);
         }
 

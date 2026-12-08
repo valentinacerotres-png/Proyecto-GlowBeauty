@@ -1,80 +1,80 @@
 package com.example.demo.controller;
 
 import com.example.demo.model.Producto;
-import com.example.demo.repository.ProductoRepository;
-import jakarta.validation.Valid;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.transaction.Transactional;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/productos")
 public class ProductoController {
 
-    private final ProductoRepository repo;
+    @PersistenceContext
+    private EntityManager entityManager;
 
-    public ProductoController(ProductoRepository repo) {
-        this.repo = repo;
+    @Transactional
+    @PostMapping
+    public ResponseEntity<Producto> create(@RequestBody Producto producto) {
+        entityManager.persist(producto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(producto);
     }
 
     @GetMapping
-    public List<Producto> listar() {
-        return repo.findAll();
+    public List<Producto> getAll() {
+        return entityManager.createQuery(
+                "SELECT p FROM Producto p", Producto.class
+        ).getResultList();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Producto> obtener(@PathVariable Long id) {
-        return repo.findById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<Producto> getById(@PathVariable Integer id) {
+        Producto producto = entityManager.find(Producto.class, id);
+
+        return producto != null
+                ? ResponseEntity.ok(producto)
+                : ResponseEntity.notFound().build();
     }
 
-    @GetMapping("/buscar")
-    public List<Producto> buscar(@RequestParam(required = false) String nombre,
-                                 @RequestParam(required = false) String categoria) {
-        if (nombre != null) return repo.findByNombreContainingIgnoreCase(nombre);
-        if (categoria != null) return repo.findByCategoriaIgnoreCase(categoria);
-        return repo.findAll();
-    }
-
-    @PostMapping
-    public ResponseEntity<Producto> crear(@Valid @RequestBody Producto producto) {
-        producto.setId(null);
-        return ResponseEntity.status(HttpStatus.CREATED).body(repo.save(producto));
-    }
-
+    @Transactional
     @PutMapping("/{id}")
-    public ResponseEntity<Producto> actualizar(@PathVariable Long id,
-                                               @Valid @RequestBody Producto datos) {
-        return repo.findById(id).map(p -> {
-            p.setNombre(datos.getNombre());
-            p.setMarca(datos.getMarca());
-            p.setPrecio(datos.getPrecio());
-            p.setCategoria(datos.getCategoria());
-            p.setStock(datos.getStock());
-            return ResponseEntity.ok(repo.save(p));
-        }).orElse(ResponseEntity.notFound().build());
-    }
+    public ResponseEntity<Producto> update(
+            @PathVariable Integer id,
+            @RequestBody Producto producto) {
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
-        if (!repo.existsById(id)) return ResponseEntity.notFound().build();
-        repo.deleteById(id);
-        return ResponseEntity.noContent().build();
-    }
+        Producto existente = entityManager.find(Producto.class, id);
 
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, String>> validacion(MethodArgumentNotValidException ex) {
-        Map<String, String> errores = new HashMap<>();
-        for (FieldError e : ex.getBindingResult().getFieldErrors()) {
-            errores.put(e.getField(), e.getDefaultMessage());
+        if (existente == null) {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.badRequest().body(errores);
+
+        existente.setNombre(producto.getNombre());
+        existente.setPrecio(producto.getPrecio());
+        existente.setCategoria(producto.getCategoria());
+        existente.setUrlImagen(producto.getUrlImagen());
+
+        entityManager.merge(existente);
+
+        return ResponseEntity.ok(existente);
+    }
+
+    @Transactional
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+
+        Producto producto = entityManager.find(Producto.class, id);
+
+        if (producto == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        entityManager.remove(producto);
+
+        return ResponseEntity.noContent().build();
     }
 }
