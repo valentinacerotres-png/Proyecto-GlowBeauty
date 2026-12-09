@@ -24,6 +24,7 @@ public class Producto {
 
     private String categoria;
 
+    @Column(name = "url_imagen")
     private String urlImagen;
 
     private Integer stock;

@@ -38,7 +38,7 @@ public class RegistroController {
             usuario.setRol(Usuario.Rol.CLIENTE);
 
             usuarioService.registrar(usuario);
-
+            System.out.println("USUARIO REGISTRADO: " + usuario.getCorreo());
             return "redirect:/login?registroExitoso";
 
         } catch (RuntimeException e) {

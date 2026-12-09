@@ -32,6 +32,7 @@ public class ProductoWebController {
 
         } else {
             model.addAttribute("productos", productoRepository.findAll());
+            System.out.println("PRODUCTOS ENCONTRADOS: " + productoRepository.findAll().size());
         }
 
         model.addAttribute("nombreBuscado", nombre);
