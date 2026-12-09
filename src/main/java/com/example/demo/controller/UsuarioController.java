@@ -56,7 +56,7 @@ public class UsuarioController {
     })
     public ResponseEntity<Usuario> getUsuarioPorId(
             @PathVariable
-            @Parameter(description = "Identificador único del usuario") Long id) {
+            @Parameter(description = "Identificador único del usuario") Integer id) {
         return usuarioService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(new ResponseEntity<>(HttpStatus.NOT_FOUND));
@@ -85,7 +85,7 @@ public class UsuarioController {
     })
     public ResponseEntity<Usuario> actualizarUsuario(
             @PathVariable
-            @Parameter(description = "ID del usuario a modificar") Long id,
+            @Parameter(description = "ID del usuario a modificar") Integer id,
             @RequestBody
             @Parameter(description = "Nuevos datos del usuario") Usuario usuario) {
         Usuario actualizado = usuarioService.update(id, usuario);
@@ -104,7 +104,7 @@ public class UsuarioController {
     })
     public ResponseEntity<Usuario> actualizarParcial(
             @PathVariable
-            @Parameter(description = "ID del usuario") Long id,
+            @Parameter(description = "ID del usuario") Integer id,
             @RequestBody
             @Parameter(description = "Campos a modificar") Map<String, Object> cambios) {
         Usuario actualizado = usuarioService.patch(id, cambios);
@@ -123,7 +123,7 @@ public class UsuarioController {
     })
     public ResponseEntity<Void> eliminarUsuario(
             @PathVariable
-            @Parameter(description = "ID del usuario a eliminar") Long id) {
+            @Parameter(description = "ID del usuario a eliminar") Integer id) {
         if (usuarioService.deleteById(id)) {
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }

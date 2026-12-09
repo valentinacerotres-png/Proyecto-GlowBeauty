@@ -1,4 +1,3 @@
-
 package com.example.demo.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,20 +9,23 @@ public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
-    @Column(nullable = false, unique = true)
+    @Column(name = "email", nullable = false, unique = true, length = 200)
     private String correo;
 
-    @Column(nullable = false)
+    @Column(name = "nombres", nullable = false, length = 100)
     private String nombre;
 
+    @Column(name = "apellidos", nullable = false, length = 100)
+    private String apellidos;
+
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    @Column(nullable = false, length = 255)
+    @Column(name = "contrasena", nullable = false, length = 255)
     private String contrasena;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "rol", nullable = false)
     private Rol rol;
 
     public enum Rol {
@@ -31,7 +33,8 @@ public class Usuario {
         ADMINISTRADOR
     }
 
-    public Usuario() {}
+    public Usuario() {
+    }
 
     public Usuario(String nombre, String correo,
                    String contrasena, Rol rol) {
@@ -41,11 +44,11 @@ public class Usuario {
         this.rol = rol;
     }
 
-    public Long getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -55,6 +58,14 @@ public class Usuario {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     public String getCorreo() {

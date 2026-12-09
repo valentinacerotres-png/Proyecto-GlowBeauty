@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro | GLOW BEAUTY</title>
 
-    <link rel="stylesheet" href="../css/registro.css">
+    <link rel="stylesheet" href="../css/static/registro.css">
 </head>
 
 <body>
@@ -29,12 +29,19 @@
                    th:name="${_csrf.parameterName}"
                    th:value="${_csrf.token}">
 
-            <label for="nombre">Nombre completo</label>
+            <label for="nombre">Nombres</label>
             <input type="text"
-                   id="nombre"
-                   name="nombre"
-                   placeholder="Ingresa tu nombre"
-                   required>
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Ingresa tus nombres"
+                    required>
+
+            <label for="apellidos">Apellidos</label>
+            <input type="text"
+                    id="apellidos"
+                    name="apellidos"
+                    placeholder="Ingresa tus apellidos"
+                    required>
 
             <label for="correo">Correo electrónico</label>
             <input type="email"

@@ -62,7 +62,7 @@ public class UsuarioService {
     }
 
     // BUSCAR POR ID
-    public Optional<Usuario> findById(Long id) {
+    public Optional<Usuario> findById(Integer id) {
         return usuarioRepo.findById(id);
     }
 
@@ -82,7 +82,7 @@ public class UsuarioService {
     }
 
     // ACTUALIZAR USUARIO
-    public Usuario update(Long id, Usuario datos) {
+    public Usuario update(Integer id, Usuario datos) {
 
         return usuarioRepo.findById(id).map(existente -> {
 
@@ -105,7 +105,7 @@ public class UsuarioService {
     }
 
     // ACTUALIZAR ALGUNOS DATOS
-    public Usuario patch(Long id, Map<String, Object> cambios) {
+    public Usuario patch(Integer id, Map<String, Object> cambios) {
 
         return usuarioRepo.findById(id).map(usuario -> {
 
@@ -135,7 +135,7 @@ public class UsuarioService {
     }
 
     // ELIMINAR USUARIO
-    public boolean deleteById(Long id) {
+    public boolean deleteById(Integer id) {
 
         if (usuarioRepo.existsById(id)) {
             usuarioRepo.deleteById(id);

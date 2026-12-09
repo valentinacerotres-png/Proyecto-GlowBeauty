@@ -25,6 +25,7 @@ public class RegistroController {
     @PostMapping("/registro")
     public String registrarUsuario(
             @RequestParam String nombre,
+            @RequestParam String apellidos,
             @RequestParam String correo,
             @RequestParam String contrasena,
             Model model) {
@@ -33,12 +34,15 @@ public class RegistroController {
             Usuario usuario = new Usuario();
 
             usuario.setNombre(nombre);
+            usuario.setApellidos(apellidos);
             usuario.setCorreo(correo);
             usuario.setContrasena(contrasena);
             usuario.setRol(Usuario.Rol.CLIENTE);
 
             usuarioService.registrar(usuario);
+
             System.out.println("USUARIO REGISTRADO: " + usuario.getCorreo());
+
             return "redirect:/login?registroExitoso";
 
         } catch (RuntimeException e) {
@@ -49,4 +53,3 @@ public class RegistroController {
         }
     }
 }
-
